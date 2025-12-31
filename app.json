@@ -1,29 +1,58 @@
 {
   "expo": {
-    "name": "mobile",
-    "slug": "mobile",
+    "name": "CookLens",
+    "slug": "cooklens",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/logo_ikon.png",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./assets/logo_splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#F5F5F0"
     },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "CookLens needs camera access to scan food ingredients.",
+        "NSPhotoLibraryUsageDescription": "CookLens needs photo library access to select food images."
+      },
+      "bundleIdentifier": "com.cooklens.mobile"
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "foregroundImage": "./assets/logo_ikon.png",
+        "backgroundColor": "#F5F5F0"
       },
-      "edgeToEdgeEnabled": true
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.RECORD_AUDIO"
+      ],
+      "package": "com.cooklens.mobile",
+      "googleServicesFile": "./google-services.json"
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/logo_ikon.png"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "CookLens needs access to your photos to select food images.",
+          "cameraPermission": "CookLens needs camera access to scan food ingredients."
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "32dcb985-434e-4788-a145-8fe8434129fb"
+      }
     }
   }
 }
